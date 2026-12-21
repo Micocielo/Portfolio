@@ -1,515 +1,146 @@
-<!DOCTYPE html>
-<html lang="en" data-theme="light">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cielo Kenneth Mico Bulagao | Field Expedition Portfolio</title>
-  <style>
-    :root {
-      --bg: #f6f1e7;
-      --bg-alt: #ede5d4;
-      --sidebar: #e7decb;
-      --card: #fffcf5;
-      --text: #222923;
-      --muted: #5b6356;
-      --accent: #2e5a44;
-      --accent-2: #c96f32;
-      --border: #cbbfa6;
-      --shadow: 0 8px 24px rgba(34, 41, 35, 0.08);
-      --stamp: #8a3a24;
-    }
+<!-- CONTACT -->
+    <section class="view" id="contact">
+      <span class="tag">Dispatch Outpost</span>
+      <h2>Work With Me</h2>
+      <p class="lead">Available for US &amp; Australian construction estimating, Bluebeam Revu takeoffs, and remote Construction VA support.</p>
 
-    [data-theme="dark"] {
-      --bg: #111915;
-      --bg-alt: #18231d;
-      --sidebar: #0d1411;
-      --card: #1d2a23;
-      --text: #f0ebe1;
-      --muted: #a6b2a6;
-      --accent: #68b087;
-      --accent-2: #e8944f;
-      --border: #2f4237;
-      --shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
-      --stamp: #e8944f;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      display: flex;
-      min-height: 100vh;
-      transition: background 0.25s, color 0.25s;
-    }
-
-    /* Left Sidebar (matches your sketch) */
-    .sidebar {
-      width: 220px;
-      flex-shrink: 0;
-      background: var(--sidebar);
-      border-right: 2px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      position: sticky;
-      top: 0;
-      height: 100vh;
-      overflow-y: auto;
-    }
-
-    .nav-item {
-      border: none;
-      background: transparent;
-      color: var(--text);
-      text-align: left;
-      padding: 20px 22px;
-      font-size: 0.98rem;
-      font-weight: 700;
-      cursor: pointer;
-      border-bottom: 1.5px solid var(--border);
-      transition: background 0.2s, color 0.2s, padding-left 0.2s;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .nav-item:hover {
-      background: var(--bg-alt);
-      padding-left: 26px;
-    }
-    .nav-item.active {
-      background: var(--accent);
-      color: #fff;
-    }
-
-    .sidebar-footer {
-      margin-top: auto;
-      padding: 16px;
-      border-top: 1.5px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .theme-btn {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      font-weight: 700;
-      font-size: 0.85rem;
-      cursor: pointer;
-    }
-
-    /* Main Canvas */
-    .main {
-      flex: 1;
-      padding: 36px 40px;
-      max-width: 1100px;
-    }
-    .view { display: none; animation: fadeIn 0.25s ease; }
-    .view.active { display: block; }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .tag {
-      display: inline-block;
-      font-size: 0.75rem;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--accent-2);
-      margin-bottom: 6px;
-    }
-    h1 { font-size: 2.1rem; margin-bottom: 10px; }
-    h2 { font-size: 1.65rem; margin-bottom: 10px; }
-    .lead { color: var(--muted); max-width: 66ch; margin-bottom: 24px; }
-
-    /* Cards & Grids */
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 16px;
-      margin-bottom: 26px;
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 20px;
-      box-shadow: var(--shadow);
-    }
-    .stat-val { font-size: 1.5rem; font-weight: 800; color: var(--accent); }
-    .stat-lbl { font-size: 0.78rem; text-transform: uppercase; color: var(--muted); font-weight: 700; }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 18px;
-    }
-
-    /* Timeline (Work History) */
-    .timeline {
-      border-left: 2px dashed var(--accent);
-      padding-left: 24px;
-      display: grid;
-      gap: 18px;
-    }
-    .stop {
-      position: relative;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px 20px;
-      box-shadow: var(--shadow);
-    }
-    .stop::before {
-      content: "";
-      position: absolute;
-      left: -32px;
-      top: 22px;
-      width: 13px;
-      height: 13px;
-      border-radius: 50%;
-      background: var(--accent-2);
-      border: 3px solid var(--bg);
-    }
-    .stop-date { font-size: 0.8rem; font-weight: 800; color: var(--accent); text-transform: uppercase; }
-    .stop-org { font-size: 0.92rem; font-weight: 700; color: var(--accent-2); margin: 4px 0 8px; }
-
-    /* Passport Stamps (Education) */
-    .stamp {
-      background: var(--card);
-      border: 2px dashed var(--stamp);
-      border-radius: 14px;
-      padding: 20px;
-    }
-    .stamp-year { font-size: 0.76rem; font-weight: 900; color: var(--stamp); letter-spacing: 0.08em; }
-
-    /* Projects (Photos & Videos) */
-    .media-box {
-      height: 170px;
-      background: var(--bg-alt);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.86rem;
-      font-weight: 600;
-      margin-bottom: 12px;
-      overflow: hidden;
-    }
-    .media-box img, .media-box iframe, .media-box video {
-      width: 100%; height: 100%; object-fit: cover; border: 0;
-    }
-
-    /* Progress bars (Goals) */
-    .bar {
-      height: 10px;
-      background: var(--bg-alt);
-      border-radius: 999px;
-      overflow: hidden;
-      margin-top: 8px;
-    }
-    .bar > div { height: 100%; background: var(--accent); }
-
-    /* Contact Form */
-    .field { margin-bottom: 12px; }
-    .field label { display: block; font-size: 0.84rem; font-weight: 700; margin-bottom: 5px; }
-    .field input, .field textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--text);
-      font-family: inherit;
-    }
-    .btn {
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      padding: 11px 20px;
-      border-radius: 8px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .toast {
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
-      background: var(--accent);
-      color: #fff;
-      padding: 10px 18px;
-      border-radius: 8px;
-      font-weight: 700;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.25s;
-    }
-    .toast.show { opacity: 1; }
-
-    /* Mobile Responsive */
-    @media (max-width: 760px) {
-      body { flex-direction: column; }
-      .sidebar {
-        width: 100%;
-        height: auto;
-        position: static;
-        flex-direction: row;
-        flex-wrap: wrap;
-        border-right: none;
-        border-bottom: 2px solid var(--border);
-      }
-      .nav-item { flex: 1 1 33%; justify-content: center; padding: 12px 8px; font-size: 0.84rem; border-right: 1px solid var(--border); }
-      .sidebar-footer { display: none; }
-      .main { padding: 24px 18px; }
-    }
-  </style>
-</head>
-<body>
-  <!-- LEFT SIDEBAR -->
-  <aside class="sidebar">
-    <button class="nav-item active" data-tab="dashboard">Dashboard</button>
-    <button class="nav-item" data-tab="education">Education</button>
-    <button class="nav-item" data-tab="work">Work History</button>
-    <button class="nav-item" data-tab="projects">Projects</button>
-    <button class="nav-item" data-tab="goals">Goals</button>
-    <button class="nav-item" data-tab="contact">Contact</button>
-
-    <div class="sidebar-footer">
-      <button class="theme-btn" id="themeToggle" type="button">Campfire Night</button>
-    </div>
-  </aside>
-
-  <!-- RIGHT MAIN PANEL -->
-  <main class="main">
-    <!-- DASHBOARD -->
-    <section class="view active" id="dashboard">
-      <span class="tag">Base Camp • Field Log</span>
-      <h1>Cielo Kenneth Mico Bulagao</h1>
-      <p class="lead">
-        Licensed Civil Engineer, bilingual communicator (EN/JP), and remote Construction Virtual Assistant &amp; Estimator helping US and Australian teams with accurate Bluebeam Revu takeoffs and organized project operations.
-      </p>
-
-      <div class="stats">
-        <div class="card"><div class="stat-val">4+ Yrs</div><div class="stat-lbl">Experience</div></div>
-        <div class="card"><div class="stat-val">PRC</div><div class="stat-lbl">Civil Engineer</div></div>
-        <div class="card"><div class="stat-val">JLPT N3</div><div class="stat-lbl">Japanese</div></div>
-        <div class="card"><div class="stat-val">Div 3 &amp; 9</div><div class="stat-lbl">Bluebeam Focus</div></div>
-      </div>
-
-      <div class="grid-2">
+      <div class="contact-grid">
+        <!-- Left Card: Direct Info -->
         <div class="card">
-          <h3>Core Gear &amp; Tools</h3>
-          <p style="color:var(--muted); margin-top:8px;">
-            AutoCAD, Bluebeam Revu, Google Sheets &amp; Docs, Microsoft Excel &amp; Word, Shopify, Kajabi, Klaviyo, and Canva.
+          <div class="status-pill"><span class="status-dot"></span> Open for Remote Roles &amp; Freelance</div>
+          <h3>Direct Contact</h3>
+          <p style="color:var(--muted); font-size:0.9rem; margin-top:6px;">
+            Prefer a direct email or LinkedIn message? Reach out anytime—typical response within 24 hours.
           </p>
-        </div>
-        <div class="card">
-          <h3>Current Base</h3>
-          <p style="color:var(--muted); margin-top:8px;">
-            Philippines (Remote Worldwide) • Formerly based in Tokyo, Japan (2023–2026). Available for full-time or freelance estimating &amp; VA roles.
-          </p>
-        </div>
-      </div>
-    </section>
 
-    <!-- EDUCATION -->
-    <section class="view" id="education">
-      <span class="tag">Passport Stamps</span>
-      <h2>Education &amp; Certifications</h2>
-      <p class="lead">Academic milestones, professional licensure, and language certifications.</p>
-
-      <div class="grid-2">
-        <div class="stamp">
-          <div class="stamp-year">2020 • SILLIMAN UNIVERSITY</div>
-          <h3>BS in Civil Engineering</h3>
-          <p style="color:var(--muted); margin-top:6px;">Coursework in CAD, Building Design I &amp; II; served as thesis CAD designer across four semesters.</p>
-        </div>
-        <div class="stamp">
-          <div class="stamp-year">JULY 2022 • PHILIPPINES</div>
-          <h3>Licensed Civil Engineer (PRC)</h3>
-          <p style="color:var(--muted); margin-top:6px;">Passed the Philippine Civil Engineer Licensure Examination.</p>
-        </div>
-        <div class="stamp">
-          <div class="stamp-year">MAR 2025 • TOKYO, JAPAN</div>
-          <h3>Japanese Language School Graduate</h3>
-          <p style="color:var(--muted); margin-top:6px;">Completed intensive Japanese language training (July 2023 – March 2025).</p>
-        </div>
-        <div class="stamp">
-          <div class="stamp-year">CERTIFIED • JAPAN</div>
-          <h3>JLPT N3 Passed</h3>
-          <p style="color:var(--muted); margin-top:6px;">Working proficiency in Japanese reading, listening, and business keigo (preparing for N2).</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- WORK HISTORY -->
-    <section class="view" id="work">
-      <span class="tag">Expedition Route</span>
-      <h2>Work History</h2>
-      <p class="lead">My trail across remote virtual assistance, civil engineering, and facility operations in Tokyo.</p>
-
-      <div class="timeline">
-        <article class="stop">
-          <div class="stop-date">Sep 2026 – Present • Remote</div>
-          <h3>Construction Virtual Assistant &amp; Estimator</h3>
-          <div class="stop-org">Independent / US &amp; Australian Market Focus</div>
-          <p style="color:var(--muted);">US residential construction estimation and quantity takeoffs using Bluebeam Revu (CSI MasterFormat Division 3 Concrete &amp; Division 9 Finishes).</p>
-        </article>
-        <article class="stop">
-          <div class="stop-date">Jun 2026 – Jul 2026 • Tokyo</div>
-          <h3>Banquet &amp; F&amp;B Operations (Short-Term)</h3>
-          <div class="stop-org">Hyatt Regency (via H.R.M)</div>
-          <p style="color:var(--muted);">Completed 21 variable shifts (~148.5 net billable hours) in fast-paced bilingual hospitality operations.</p>
-        </article>
-        <article class="stop">
-          <div class="stop-date">Apr 2025 – Mar 2026 • Tokyo</div>
-          <h3>Building &amp; Facility Management / Security</h3>
-          <div class="stop-org">株式会社武翔総合管理</div>
-          <p style="color:var(--muted);">Patrol maintenance inspections (巡回保守点検), customer response, and daily operational logging in shared Google Sheets.</p>
-        </article>
-        <article class="stop">
-          <div class="stop-date">May 2023 – 2023 • EDC Geothermal Project</div>
-          <h3>Civil Engineer &amp; Site Supervisor</h3>
-          <div class="stop-org">First Balfour Inc. (International Dept.)</div>
-          <p style="color:var(--muted);">Supervised field construction on a geothermal project inside EDC, coordinating execution and engineering documentation.</p>
-        </article>
-        <article class="stop">
-          <div class="stop-date">Dec 2021 – 2022 • Remote</div>
-          <h3>IT Support Specialist &amp; Virtual Assistant</h3>
-          <div class="stop-org">Freelance (Upwork &amp; Direct Clients)</div>
-          <p style="color:var(--muted);">Handled e-commerce platforms (Shopify, Kajabi, Klaviyo), customer support, website updates, and workflow automations.</p>
-        </article>
-      </div>
-    </section>
-
-    <!-- PROJECTS -->
-    <section class="view" id="projects">
-      <span class="tag">Field Logs</span>
-      <h2>Projects (Photos &amp; Videos)</h2>
-      <p class="lead">Put your screenshots in an <code>assets/</code> folder inside your GitHub repo and swap the placeholders below.</p>
-
-      <div class="grid-2">
-        <div class="card">
-          <div class="media-box">
-            <!-- Replace with: <img src="assets/bluebeam-div3.png" alt="Division 3 Concrete Takeoff"> -->
-            <span>assets/bluebeam-div3.png</span>
+          <div class="info-list">
+            <div class="info-item">
+              <div>
+                <span class="info-label">Email</span>
+                <strong id="myEmail">your.email@gmail.com</strong>
+              </div>
+              <button type="button" class="copy-btn" onclick="copyEmail()">Copy</button>
+            </div>
+            <div class="info-item">
+              <div>
+                <span class="info-label">Base &amp; Time Zone</span>
+                <strong>Philippines (PHT / GMT+8)</strong>
+              </div>
+            </div>
+            <div class="info-item">
+              <div>
+                <span class="info-label">Languages</span>
+                <strong>English • Japanese (JLPT N3)</strong>
+              </div>
+            </div>
+            <div class="info-item">
+              <div>
+                <span class="info-label">LinkedIn / Profile</span>
+                <a href="https://linkedin.com/in/YOUR-PROFILE" target="_blank" style="color:var(--accent); font-weight:700; text-decoration:none;">View Profile ↗</a>
+              </div>
+            </div>
           </div>
-          <h3>Division 3 Concrete Takeoff</h3>
-          <p style="color:var(--muted); margin-top:4px;">Residential slab, footing, and foundation markup in Bluebeam Revu.</p>
         </div>
 
-        <div class="card">
-          <div class="media-box">
-            <!-- Replace with: <img src="assets/bluebeam-div9.png" alt="Division 9 Finishes"> -->
-            <span>assets/bluebeam-div9.png</span>
+        <!-- Right Card: Client Inquiry Form -->
+        <form class="card" id="contactForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+          <h3 style="margin-bottom:14px;">Send a Project Inquiry</h3>
+          <div class="field">
+            <label for="name">Your Name</label>
+            <input id="name" name="name" type="text" placeholder="Jane Doe" required />
           </div>
-          <h3>Division 9 Finishes Markup</h3>
-          <p style="color:var(--muted); margin-top:4px;">Color-coded floorplan quantity takeoff exported to Excel.</p>
-        </div>
-
-        <div class="card">
-          <div class="media-box">
-            <!-- Replace with YouTube embed: <iframe src="https://www.youtube.com/embed/YOUR_ID" allowfullscreen></iframe> -->
-            <span>YouTube Intro / Walkthrough Video</span>
+          <div class="field">
+            <label for="email">Work Email</label>
+            <input id="email" name="email" type="email" placeholder="jane@company.com" required />
           </div>
-          <h3>Project Walkthrough Video</h3>
-          <p style="color:var(--muted); margin-top:4px;">A short overview of my estimating workflow and remote communication style.</p>
-        </div>
+          <div class="field">
+            <label for="service">How can I help?</label>
+            <select id="service" name="service" required>
+              <option value="Construction Estimating / Bluebeam Takeoff">Construction Estimating / Bluebeam Takeoff</option>
+              <option value="Remote Construction VA">Remote Construction VA</option>
+              <option value="CAD / Engineering Support">CAD / Engineering Support</option>
+              <option value="Bilingual (EN/JP) Operations">Bilingual (EN/JP) Operations</option>
+              <option value="General Inquiry">General Inquiry</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="message">Project Details / Role</label>
+            <textarea id="message" name="message" rows="4" placeholder="Share a quick overview, timeline, or scope..." required></textarea>
+          </div>
+          <button class="btn" type="submit" style="width:100%;">Send Inquiry →</button>
+        </form>
       </div>
     </section>
-
-    <!-- GOALS -->
-    <section class="view" id="goals">
-      <span class="tag">Next Horizons</span>
-      <h2>Goals</h2>
-      <p class="lead">Where I'm headed next across estimating, engineering, and language mastery.</p>
-
-      <div class="grid-2">
-        <div class="card">
-          <h3>Master Bluebeam Revu Div 3 &amp; 9</h3>
-          <p style="color:var(--muted); font-size:0.9rem;">Deliver fast, accurate residential takeoff packages for US &amp; Australian contractors.</p>
-          <div class="bar"><div style="width: 75%;"></div></div>
-        </div>
-        <div class="card">
-          <h3>Pass JLPT N2</h3>
-          <p style="color:var(--muted); font-size:0.9rem;">Advance business Japanese communication and reading fluency.</p>
-          <div class="bar"><div style="width: 60%;"></div></div>
-        </div>
-        <div class="card">
-          <h3>Secure Long-Term Remote Role</h3>
-          <p style="color:var(--muted); font-size:0.9rem;">Partner with a construction or operations team where reliability and precision matter.</p>
-          <div class="bar"><div style="width: 80%;"></div></div>
-        </div>
-      </div>
-    </section>
-
     <!-- CONTACT -->
     <section class="view" id="contact">
       <span class="tag">Dispatch Outpost</span>
-      <h2>Contact</h2>
-      <p class="lead">Send me a message about estimating, Construction VA, or bilingual support work.</p>
+      <h2>Work With Me</h2>
+      <p class="lead">Available for US &amp; Australian construction estimating, Bluebeam Revu takeoffs, and remote Construction VA support.</p>
 
-      <form class="card" id="contactForm" action="" method="POST" style="max-width:560px;">
-        <!-- Paste your free Formspree URL into action="" to receive real emails -->
-        <div class="field">
-          <label for="name">Your Name</label>
-          <input id="name" name="name" type="text" placeholder="Jane Doe" required />
+      <div class="contact-grid">
+        <!-- Left Card: Direct Info -->
+        <div class="card">
+          <div class="status-pill"><span class="status-dot"></span> Open for Remote Roles &amp; Freelance</div>
+          <h3>Direct Contact</h3>
+          <p style="color:var(--muted); font-size:0.9rem; margin-top:6px;">
+            Prefer a direct email or LinkedIn message? Reach out anytime—typical response within 24 hours.
+          </p>
+
+          <div class="info-list">
+            <div class="info-item">
+              <div>
+                <span class="info-label">Email</span>
+                <strong id="myEmail">your.email@gmail.com</strong>
+              </div>
+              <button type="button" class="copy-btn" onclick="copyEmail()">Copy</button>
+            </div>
+            <div class="info-item">
+              <div>
+                <span class="info-label">Base &amp; Time Zone</span>
+                <strong>Philippines (PHT / GMT+8)</strong>
+              </div>
+            </div>
+            <div class="info-item">
+              <div>
+                <span class="info-label">Languages</span>
+                <strong>English • Japanese (JLPT N3)</strong>
+              </div>
+            </div>
+            <div class="info-item">
+              <div>
+                <span class="info-label">LinkedIn / Profile</span>
+                <a href="https://linkedin.com/in/YOUR-PROFILE" target="_blank" style="color:var(--accent); font-weight:700; text-decoration:none;">View Profile ↗</a>
+              </div>
+            </div>
+          </div>
         </div>
-        <div class="field">
-          <label for="email">Email Address</label>
-          <input id="email" name="email" type="email" placeholder="jane@company.com" required />
-        </div>
-        <div class="field">
-          <label for="message">Message</label>
-          <textarea id="message" name="message" rows="4" placeholder="Tell me about your project..." required></textarea>
-        </div>
-        <button class="btn" type="submit">Send Message</button>
-      </form>
+
+        <!-- Right Card: Client Inquiry Form -->
+        <form class="card" id="contactForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+          <h3 style="margin-bottom:14px;">Send a Project Inquiry</h3>
+          <div class="field">
+            <label for="name">Your Name</label>
+            <input id="name" name="name" type="text" placeholder="Jane Doe" required />
+          </div>
+          <div class="field">
+            <label for="email">Work Email</label>
+            <input id="email" name="email" type="email" placeholder="jane@company.com" required />
+          </div>
+          <div class="field">
+            <label for="service">How can I help?</label>
+            <select id="service" name="service" required>
+              <option value="Construction Estimating / Bluebeam Takeoff">Construction Estimating / Bluebeam Takeoff</option>
+              <option value="Remote Construction VA">Remote Construction VA</option>
+              <option value="CAD / Engineering Support">CAD / Engineering Support</option>
+              <option value="Bilingual (EN/JP) Operations">Bilingual (EN/JP) Operations</option>
+              <option value="General Inquiry">General Inquiry</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="message">Project Details / Role</label>
+            <textarea id="message" name="message" rows="4" placeholder="Share a quick overview, timeline, or scope..." required></textarea>
+          </div>
+          <button class="btn" type="submit" style="width:100%;">Send Inquiry →</button>
+        </form>
+      </div>
     </section>
-  </main>
-
-  <div class="toast" id="toast">Message sent!</div>
-
-  <script>
-    // Sidebar Tab Switching
-    const navButtons = document.querySelectorAll('.nav-item');
-    const views = document.querySelectorAll('.view');
-    navButtons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        navButtons.forEach(b => b.classList.remove('active'));
-        views.forEach(v => v.classList.remove('active'));
-        btn.classList.add('active');
-        document.getElementById(btn.dataset.tab).classList.add('active');
-      });
-    });
-
-    // Dark / Light Toggle
-    const html = document.documentElement;
-    document.getElementById('themeToggle').addEventListener('click', function () {
-      const isDark = html.getAttribute('data-theme') === 'dark';
-      html.setAttribute('data-theme', isDark ? 'light' : 'dark');
-      this.textContent = isDark ? 'Campfire Night' : 'Daylight Map';
-    });
-
-    // Form fallback toast
-    document.getElementById('contactForm').addEventListener('submit', e => {
-      if (!e.target.getAttribute('action')) {
-        e.preventDefault();
-        const t = document.getElementById('toast');
-        t.textContent = 'Sent! Add a Formspree URL to action="" to receive emails.';
-        t.classList.add('show');
-        setTimeout(() => t.classList.remove('show'), 2800);
-        e.target.reset();
-      }
-    });
-  </script>
-</body>
-</html>
